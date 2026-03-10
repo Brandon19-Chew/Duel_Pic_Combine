@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core palette */
+  --color-primary: #06D6A0;
+  --color-emphasis: #FF6B6B;
+  --color-brand: #06D6A0;
+
+  /* Backgrounds */
+  --bg-base: #0B0F19;
+  --bg-elevated: #131927;
+  --bg-surface: #1A2236;
+  --bg-overlay: rgba(11, 15, 25, 0.85);
+
+  /* Text */
+  --text-default: #E8ECF4;
+  --text-subtle: #9BA4B8;
+  --text-muted: #5C6478;
+
+  /* Borders */
+  --border-default: #1E2A40;
+  --border-accent: #06D6A0;
+  --border-emphasis: #FF6B6B;
+
+  /* Semantic */
+  --semantic-success: #06D6A0;
+  --semantic-warning: #FFD166;
+  --semantic-error: #FF6B6B;
+  --semantic-info: #118AB2;
+
+  /* Glow */
+  --glow-primary: 0 0 20px rgba(6, 214, 160, 0.15);
+  --glow-emphasis: 0 0 20px rgba(255, 107, 107, 0.15);
+
+  --radius: 0.625rem;
+  --font-heading: 'DM Sans', sans-serif;
+  --font-body: 'Source Sans 3', sans-serif;
+
+  /* shadcn tokens mapped */
+  --background: 222 47% 5%;
+  --foreground: 222 30% 93%;
+  --card: 222 32% 11%;
+  --card-foreground: 222 30% 93%;
+  --popover: 222 32% 11%;
+  --popover-foreground: 222 30% 93%;
+  --primary: 160 95% 43%;
+  --primary-foreground: 222 47% 5%;
+  --secondary: 222 28% 16%;
+  --secondary-foreground: 222 30% 93%;
+  --muted: 222 22% 20%;
+  --muted-foreground: 222 15% 52%;
+  --accent: 222 28% 16%;
+  --accent-foreground: 222 30% 93%;
+  --destructive: 0 85% 60%;
+  --destructive-foreground: 222 30% 93%;
+  --border: 222 30% 18%;
+  --input: 222 30% 18%;
+  --ring: 160 95% 43%;
+  --sidebar-background: 222 32% 8%;
+  --sidebar-foreground: 222 30% 93%;
+  --sidebar-primary: 160 95% 43%;
+  --sidebar-primary-foreground: 222 47% 5%;
+  --sidebar-accent: 222 28% 16%;
+  --sidebar-accent-foreground: 222 30% 93%;
+  --sidebar-border: 222 30% 18%;
+  --sidebar-ring: 160 95% 43%;
+}
+
+* {
+  border-color: var(--border-default);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-default);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Glow animation for upload zones */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--glow-primary); }
+  50% { box-shadow: 0 0 30px rgba(6, 214, 160, 0.25); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in-up-delay {
+  animation: fade-in-up 0.5s ease-out 0.15s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fade-in-up 0.5s ease-out 0.3s forwards;
+  opacity: 0;
+}
